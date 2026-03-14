@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCM Group | Industrial Evolution (Light Edition)</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        :root {
+            --scm-purple: #512da8; /* SCM Primary Purple */
+            --scm-purple-dark: #311b92;
+            --scm-light: #ffffff;
+            --scm-bg-alt: #f8f9fa; /* Light Grey for section alternating */
+            --scm-text-main: #212529;
+            --scm-text-muted: #6c757d;
+            --glass-light: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            background-color: var(--scm-light);
+            color: var(--scm-text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        h1, h2, h3, h4, h5 { font-weight: 700; color: var(--scm-text-main); }
+
+        /* --- Glassmorphism Nav (Light) --- */
+        .navbar {
+            background: var(--glass-light);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--scm-purple) !important;
+            font-size: 1.5rem;
+        }
+        .nav-link { 
+            color: var(--scm-text-main) !important; 
+            text-transform: uppercase; 
+            font-size: 0.75rem; 
+            letter-spacing: 1px; 
+            font-weight: 600;
+            padding: 0.5rem 1rem !important;
+        }
+        .nav-link:hover { color: var(--scm-purple) !important; }
+
+        /* --- Hero Section (More Attractive & Light) --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            /* Light gradient overlay over a sophisticated machine image */
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            padding-top: 80px; /* Navbar height compensation */
+        }
+        
+        /* Subtle grid pattern overlay for industrial feel */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(#e9ecef 1px, transparent 1px), linear-gradient(90deg, #e9ecef 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .hero .container { position: relative; z-index: 2; }
+
+        .hero h1 { 
+            font-weight: 800; 
+            letter-spacing: -1.5px; 
+            color: var(--scm-purple);
+            line-height: 1.1;
+        }
+        .accent-line {
+            width: 70px;
+            height: 5px;
+            background: var(--scm-purple);
+            margin-bottom: 2rem;
+            border-radius: 2px;
+        }
+
+        /* --- Sector Cards (Light & Interactive) --- */
+        .sector-card {
+            background: var(--scm-light);
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .sector-card:hover {
+            border-color: var(--scm-purple);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(81, 45, 168, 0.1);
+        }
+        .sector-card i { font-size: 2.8rem; color: #dee2e6; transition: 0.3s; }
+        .sector-card:hover i { color: var(--scm-purple); }
+        .sector-card span { font-weight: 600; font-size: 0.9rem; margin-top: 1rem; color: var(--scm-text-muted); }
+        .sector-card:hover span { color: var(--scm-text-main); }
+
+        /* --- Maestro Active Section (Light Highlight) --- */
+        .maestro-box {
+            background: var(--scm-light);
+            border: 1px solid rgba(81, 45, 168, 0.15);
+            padding: 3.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .maestro-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 6px; height: 100%;
+            background: var(--scm-purple);
+        }
+
+        /* --- Buttons (Purple Theme) --- */
+        .btn-scm {
+            background: var(--scm-purple);
+            color: #fff;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 14px 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            border: 2px solid var(--scm-purple);
+            transition: all 0.3s ease;
+        }
+        .btn-scm:hover {
+            background: var(--scm-purple-dark);
+            border-color: var(--scm-purple-dark);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .btn-outline-scm {
+            background: transparent;
+            color: var(--scm-purple);
+            border: 2px solid var(--scm-purple);
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 14px 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-scm:hover {
+            background: var(--scm-purple);
+            color: #fff;
+        }
+
+        /* --- Footer (Professional Light) --- */
+        footer {
+            background: var(--scm-bg-alt);
+            padding: 5rem 0 2rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .footer-title {
+            color: var(--scm-purple);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .footer-link {
+            color: var(--scm-text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .footer-link:hover {
+            color: var(--scm-purple);
+            padding-left: 5px;
+        }
+
+        .section-title-sm {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            color: var(--scm-purple);
+            font-weight: 700;
+        }
+
+        /* --- Mobile Responsiveness Finetuning --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero { padding-top: 100px; padding-bottom: 60px; height: auto; min-height: 80vh;}
+            .sector-card { padding: 1.5rem; height: auto; margin-bottom: 1rem;}
+            .maestro-box { padding: 2rem; }
+            .btn-scm, .btn-outline-scm { width: 100%; margin-bottom: 10px; }
+            .d-flex-mobile-gap { gap: 10px !important; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">SCM GROUP</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" href="#sectors">Sectors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#capabilities">Capabilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#software">Maestro Active</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-9 col-xl-8" data-aos="fade-up">
+                    <div class="accent-line"></div>
+                    <h1 class="display-3 mb-4">SCM Group: At the Forefront of Industrial Evolution for 70+ Years.</h1>
+                    <p class="lead mb-5 text-secondary pe-lg-5">A technological world leader in processing wood, plastic, glass, stone, and metal. Precision-engineered solutions for the modern factory.</p>
+                    <div class="d-flex gap-3 d-flex-mobile-gap">
+                        <button class="btn btn-scm">Explore Solutions</button>
+                        <button class="btn btn-outline-scm">Our History</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sectors" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="section-title-sm">Industrial Sectors</span>
+                <h2 class="display-5 mt-2">Core Competencies</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="sector-card">
+                        <i class="fa-solid fa-tree"></i>
+                        <span>WOOD</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="sector-card">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>ADV. MATERIALS</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="sector-card">
+                        <i class="fa-solid fa-flask-vial"></i>
+                        <span>PLASTIC</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="400">
+                    <div class="sector-card">
+                        <i class="fa-solid fa-gem"></i>
+                        <span>STONE</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="sector-card">
+                        <i class="fa-solid fa-wine-glass"></i>
+                        <span>GLASS</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="600">
+                    <div class="sector-card">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>METAL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="capabilities" class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-md-6" data-aos="fade-right">
+                    <span class="section-title-sm">Industrial Machinery</span>
+                    <h2 class="mt-2 mb-4">Production Excellence</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-4 d-flex align-items-start">
+                            <i class="fa-solid fa-circle-check mt-1 me-3 text-purple" style="color:var(--scm-purple)"></i>
+                            <div>
+                                <h5>Woodworking Technology</h5>
+                                <p class="text-muted small">Precision systems for furniture and timber construction.</p>
+                            </div>
+                        </li>
+                        <li class="mb-4 d-flex align-items-start">
+                            <i class="fa-solid fa-circle-check mt-1 me-3 text-purple" style="color:var(--scm-purple)"></i>
+                            <div>
+                                <h5>Automated Systems</h5>
+                                <p class="text-muted small">Fully integrated production lines for high-volume output.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="p-4 bg-light rounded-4 border">
+                        <span class="section-title-sm">Components</span>
+                        <h4 class="mt-2 mb-3">High-End Engineering</h4>
+                        <p class="text-muted pe-lg-4">SCM develops premium components essential for industrial robustness, including Metalworking, specialized Iron castings, and high-performance Electrospindles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="software" class="row mt-5" data-aos="zoom-in">
+                <div class="col-12">
+                    <div class="maestro-box">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-8">
+                                <span class="badge bg-purple mb-3" style="background-color:var(--scm-purple)">RED DOT AWARD WINNER</span>
+                                <h2 class="display-6 mb-3">Maestro Active Software</h2>
+                                <p class="lead text-muted">Revolutionizing Human-Machine Interaction with MES/MOM 4.0-5.0 systems. Experience total control through a seamless, intuitive interface designed for the next era of smart manufacturing.</p>
+                            </div>
+                            <div class="col-lg-4 text-lg-end">
+                                <button class="btn btn-scm btn-lg w-100-mobile">View Digital Demo</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="mb-5" data-aos="fade-up">
+                <span class="section-title-sm">2026 Events & News</span>
+                <h2 class="display-5 mt-2">Latest Updates</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card bg-white border-0 rounded-4 h-100 p-4 shadow-sm">
+                        <span class="text-purple fw-bold small mb-2" style="color:var(--scm-purple)">MARCH 2026</span>
+                        <h5>Tecnest at MECSPE</h5>
+                        <p class="text-muted small flex-grow-1">Unveiling new supply chain integration modules for industrial 5.0 efficiency.</p>
+                        <a href="#" class="text-decoration-none fw-bold small" style="color:var(--scm-purple)">Read More →</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card bg-white border-0 rounded-4 h-100 p-4 shadow-sm">
+                        <span class="text-purple fw-bold small mb-2" style="color:var(--scm-purple)">MAY 2026</span>
+                        <h5>SCM Open House</h5>
+                        <p class="text-muted small flex-grow-1">Live demonstration of the latest CNC machining centers in Rimini, Italy.</p>
+                        <a href="#" class="text-decoration-none fw-bold small" style="color:var(--scm-purple)">Read More →</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card bg-white border-0 rounded-4 h-100 p-4 shadow-sm">
+                        <span class="text-purple fw-bold small mb-2" style="color:var(--scm-purple)">JULY 2026</span>
+                        <h5>Customer Synergy</h5>
+                        <p class="text-muted small flex-grow-1">Strengthening global relationships through new 24/7 digital support portals.</p>
+                        <a href="#" class="text-decoration-none fw-bold small" style="color:var(--scm-purple)">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-12">
+                    <h5 class="navbar-brand mb-3">SCM GROUP</h5>
+                    <p class="text-muted small pe-lg-5">A global leader in industrial technology for 70 years. Precision. Innovation. Sustainability. Engineered for your success.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="footer-title">Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Investors</a></li>
+                        <li><a href="#" class="footer-link">Sustainability</a></li>
+                        <li><a href="#" class="footer-link">Press Office</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="footer-title">Connect</h6>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="#" class="footer-link"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="footer-link"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="footer-link"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <h6 class="footer-title">Subscribe to Newsletter</h6>
+                    <p class="text-muted small mb-3">Stay updated on latest industrial innovations.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control bg-white border-secondary-subtle rounded-start-2" placeholder="Email Address">
+                        <button class="btn btn-scm rounded-end-2">JOIN</button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 pt-4 border-top border-secondary-subtle text-muted small">
+                &copy; 2026 SCM Group. All Rights Reserved. Designed for Excellence in Manufacturing.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({ 
+            duration: 900, 
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.05)';
+                nav.style.padding = '0.5rem 0';
+            } else {
+                nav.style.boxShadow = 'none';
+                nav.style.padding = '0.8rem 0';
+            }
+        });
+    </script>
+</body>
+</html>
